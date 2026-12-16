@@ -1,0 +1,77 @@
+==========================================================================
+ UJI TAMBAHAN - SARAN TAMBAHAN ANGGARAN
+==========================================================================
+
+[PASS] R01-1 Anggaran tidak sejajar grid
+       Input    : uang = 27800000
+       Expected : DP [(200000, 398), (2200000, 416), (2700000, 423)] ; Greedy [(2700000, 423), (3200000, 430)]
+       Actual   : DP [(200000, 398), (2200000, 416), (2700000, 423)] ; Greedy [(2700000, 423), (3200000, 430)]
+
+[PASS] R01-2 Anggaran tidak sejajar grid
+       Input    : uang = 28250000
+       Expected : DP [(1750000, 416), (2250000, 423), (2750000, 430)] ; Greedy [(2250000, 423), (2750000, 430)]
+       Actual   : DP [(1750000, 416), (2250000, 423), (2750000, 430)] ; Greedy [(2250000, 423), (2750000, 430)]
+
+[PASS] R01-3 Anggaran tidak sejajar grid
+       Input    : uang = 50100000
+       Expected : DP [(900000, 748), (1400000, 755), (1900000, 758)] ; Greedy [(900000, 748), (1400000, 755), (4400000, 783)]
+       Actual   : DP [(900000, 748), (1400000, 755), (1900000, 758)] ; Greedy [(900000, 748), (1400000, 755), (4400000, 783)]
+
+[PASS] R01-4 Anggaran tidak sejajar grid
+       Input    : uang = 99990000
+       Expected : DP [(10000, 1450), (510000, 1453), (1010000, 1456)] ; Greedy [(10000, 1450), (3010000, 1478), (3510000, 1485)]
+       Actual   : DP [(10000, 1450), (510000, 1453), (1010000, 1456)] ; Greedy [(10000, 1450), (3010000, 1478), (3510000, 1485)]
+
+[PASS] R01-5 Anggaran tidak sejajar grid
+       Input    : uang = 3100000
+       Expected : DP [(400000, 35), (900000, 38), (2900000, 56)] ; Greedy [(400000, 35), (3400000, 63), (3900000, 70)]
+       Actual   : DP [(400000, 35), (900000, 38), (2900000, 56)] ; Greedy [(400000, 35), (3400000, 63), (3900000, 70)]
+
+[PASS] R02 Peningkatan tepat di batas U+T (Rp9 juta = 4 juta + 5 juta) harus muncul
+       Input    : uang = 4000000
+       Expected : DP [(1000000, 50), (5000000, 70)] ; Greedy [(1000000, 50), (5000000, 70)]
+       Actual   : DP [(1000000, 50), (5000000, 70)] ; Greedy [(1000000, 50), (5000000, 70)]
+
+[PASS] R03 Peningkatan di luar U+T (harga 7 juta, uang 1 juta, U+T = 6 juta) tidak boleh muncul
+       Input    : uang = 1000000
+       Expected : DP dan Greedy: tanpa saran
+       Actual   : DP = [] ; Greedy = []
+
+[PASS] R03b Satu-satunya peningkatan tepat di U+T (harga 6 juta, uang 1 juta)
+       Input    : uang = 1000000
+       Expected : DP [(5000000, 50)] ; Greedy [(5000000, 50)]
+       Actual   : DP [(5000000, 50)] ; Greedy [(5000000, 50)]
+
+[PASS] R04 Seluruh stok terbeli: tidak ada peningkatan
+       Input    : uang = 156000000
+       Expected : pesan 'Tidak ada pilihan yang lebih baik' dan tanpa saran
+       Actual   : lihat hasil
+
+[PASS] R05 FPB harga Rp2.000 < Rp5.000: DP sesuai enumerasi, Greedy sesuai grid Rp5.000
+       Input    : uang = 8000000
+       Expected : DP [(520000, 8520000, 71)] ; Greedy (grid Rp5.000) [(995000, 8995000, 89)]
+       Actual   : DP [(520000, 8520000, 71)] ; Greedy [(995000, 8995000, 89)]
+
+  Info (batasan): Greedy dengan langkah tepat Rp2.000 (FPB) menemukan peningkatan pertama pada tambahan Rp992.000; dengan langkah Rp5.000 pada Rp995.000. Selisih hanya sebesar kurang dari satu langkah grid.
+
+==========================================================================
+ RINGKASAN UJI TAMBAHAN: 10 dari 10 LULUS, 0 GAGAL
+==========================================================================
+
+==========================================================================
+ KARAKTERISASI KATALOG TIDAK VALID (informasi, bukan PASS/FAIL)
+==========================================================================
+ katalog kosong   DP: error: ValueError: min() iterable argument is empty
+                 Greedy: error: ValueError: min() iterable argument is empty
+ kode duplikat    DP: berjalan, bobot 98 kg, harga 10000000
+                 Greedy: berjalan, bobot 98 kg, harga 10000000
+ harga nol        DP: berjalan, bobot 126 kg, harga 7000000
+                 Greedy: error: ZeroDivisionError: float division by zero
+ harga negatif    DP: berjalan, bobot 126 kg, harga 1000000
+                 Greedy: berjalan, bobot 70 kg, harga 7000000
+ stok negatif     DP: berjalan, bobot 70 kg, harga 7000000
+                 Greedy: berjalan, bobot 70 kg, harga 7000000
+ stok pecahan     DP: error: TypeError: 'float' object cannot be interpreted as an intege
+                 Greedy: berjalan, bobot 98 kg, harga 10000000
+ bobot negatif    DP: berjalan, bobot 70 kg, harga 7000000
+                 Greedy: berjalan, bobot 42 kg, harga 10000000

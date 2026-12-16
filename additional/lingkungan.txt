@@ -1,0 +1,9 @@
+Python  : 3.13.18 (CPython)
+NumPy   : 2.5.3
+SciPy   : 1.18.1
+OS      : Ubuntu 24.04.5 LTS
+CPU     : Intel(R) Xeon(R) Processor @ 2.10GHz (2 inti)
+RAM     : 7.8 GB
+Overhead sepasang pemanggilan time.perf_counter(): median 56 ns, persentil 95 79 ns
+Timer  : time.perf_counter; satu kali pemanasan (warm-up) sebelum 6 kali pengukuran per katalog.
+Memori : tracemalloc, dijalankan pada proses terpisah dari pengukuran waktu; hanya memori yang dialokasikan oleh Python (ILP/HiGHS memakai memori asli yang tidak tercatat).

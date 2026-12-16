@@ -1,0 +1,5 @@
+# DP, Greedy, uji.py, uji_tambahan.py, dan verifikasi.py (tanpa ILP) tidak memerlukan library tambahan.
+# Hanya untuk pembanding ILP (benchmark.py, bench30.py, verifikasi.py) dan grafik (grafik.py):
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2

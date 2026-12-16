@@ -1,0 +1,204 @@
+==========================================================================
+ PENGUJIAN  folder = . (final)
+==========================================================================
+
+[PASS] TC-N01 (Normal) Uang Rp28 juta: DP lebih berat dari Greedy
+       Input    : uang = 28jt
+       Expected : DP = K3 + S2, 398 kg, Rp28.000.000 ; Greedy = K2 + S2, 395 kg, Rp27.500.000
+       Actual   : DP = K3 + S2, 398 kg, Rp28.000.000 ; Greedy = K2 + S2, 395 kg, Rp27.500.000
+
+[PASS] TC-N02 (Normal) Uang Rp22 juta: satu sapi
+       Input    : uang = 22jt
+       Expected : DP = S1, 300 kg, Rp21.000.000 ; Greedy = S1, 300 kg, Rp21.000.000
+       Actual   : DP = S1, 300 kg, Rp21.000.000 ; Greedy = S1, 300 kg, Rp21.000.000
+
+[PASS] TC-N03 (Normal) Saran nanggung pertama pada uang Rp22 juta
+       Input    : uang = 22jt
+       Expected : DP dan Greedy: tambah Rp2.000.000 menjadi S2, 360 kg
+       Actual   : DP = [(2000000, 360)] ; Greedy = [(2000000, 360)]
+
+[PASS] TC-N04 (Normal) Uang Rp50 juta: dua ekor sapi S2 (jenis sama boleh lebih dari satu)
+       Input    : uang = 50jt
+       Expected : DP = S2 x2, 720 kg, Rp48.000.000 ; Greedy = S2 x2, 720 kg, Rp48.000.000
+       Actual   : DP = S2 x2, 720 kg, Rp48.000.000 ; Greedy = S2 x2, 720 kg, Rp48.000.000
+
+[PASS] TC-N05 (Normal) Uang Rp100 juta terpakai penuh
+       Input    : uang = 100jt
+       Expected : DP = K2 x2 + S1 + S2 x3, 1450 kg, Rp100.000.000 ; Greedy = K2 x2 + S1 + S2 x3, 1450 kg, Rp100.000.000
+       Actual   : DP = K2 x2 + S1 + S2 x3, 1450 kg, Rp100.000.000 ; Greedy = K2 x2 + S1 + S2 x3, 1450 kg, Rp100.000.000
+
+[PASS] TC-N06 (Normal) Uang Rp125 juta: DP lebih berat dari Greedy
+       Input    : uang = 125jt
+       Expected : DP = K2 x2 + K3 + S1 x2 + S2 x3, 1788 kg, Rp125.000.000 ; Greedy = K2 x3 + S1 x2 + S2 x3, 1785 kg, Rp124.500.000
+       Actual   : DP = K2 x2 + K3 + S1 x2 + S2 x3, 1788 kg, Rp125.000.000 ; Greedy = K2 x3 + S1 x2 + S2 x3, 1785 kg, Rp124.500.000
+
+[PASS] TC-N07 (Normal) Saran nanggung DP pada uang Rp125 juta (opsi pertama)
+       Input    : uang = 125jt
+       Expected : tambah Rp500.000 menjadi 1791 kg
+       Actual   : tambah Rp500.000 menjadi 1791 kg
+
+[PASS] TC-N08 (Normal) Hanya cukup untuk kambing
+       Input    : uang = 10500000
+       Expected : DP = K2 x3, 105 kg, Rp10.500.000 ; Greedy = K2 x3, 105 kg, Rp10.500.000
+       Actual   : DP = K2 x3, 105 kg, Rp10.500.000 ; Greedy = K2 x3, 105 kg, Rp10.500.000
+
+[PASS] TC-N09 (Normal) Uang Rp75 juta: tiga S2 ditambah satu K1
+       Input    : uang = 75jt
+       Expected : DP = K1 + S2 x3, 1108 kg, Rp75.000.000 ; Greedy = K1 + S2 x3, 1108 kg, Rp75.000.000
+       Actual   : DP = K1 + S2 x3, 1108 kg, Rp75.000.000 ; Greedy = K1 + S2 x3, 1108 kg, Rp75.000.000
+
+[PASS] TC-B01 (Batas) Uang tepat sama dengan hewan termurah
+       Input    : uang = 3000000
+       Expected : DP = K1, 28 kg, Rp3.000.000 ; Greedy = K1, 28 kg, Rp3.000.000
+       Actual   : DP = K1, 28 kg, Rp3.000.000 ; Greedy = K1, 28 kg, Rp3.000.000
+
+[PASS] TC-B02 (Batas) Uang kurang Rp1 dari hewan termurah
+       Input    : uang = 2999999
+       Expected : DP dan Greedy: belum cukup untuk hewan apa pun
+       Actual   : DP = belum cukup untuk hewan apa pun ; Greedy = belum cukup untuk hewan apa pun
+
+[PASS] TC-B03 (Batas) Uang tepat sama dengan harga satu sapi
+       Input    : uang = 21000000
+       Expected : DP = S1, 300 kg, Rp21.000.000 ; Greedy = S1, 300 kg, Rp21.000.000
+       Actual   : DP = S1, 300 kg, Rp21.000.000 ; Greedy = S1, 300 kg, Rp21.000.000
+
+[PASS] TC-B04 (Batas) Uang tepat sama dengan harga seluruh stok
+       Input    : uang = 156000000
+       Expected : DP = K1 x4 + K2 x4 + K3 x4 + S1 x2 + S2 x3, 2084 kg, Rp156.000.000 ; Greedy = K1 x4 + K2 x4 + K3 x4 + S1 x2 + S2 x3, 2084 kg, Rp156.000.000
+       Actual   : DP = K1 x4 + K2 x4 + K3 x4 + S1 x2 + S2 x3, 2084 kg, Rp156.000.000 ; Greedy = K1 x4 + K2 x4 + K3 x4 + S1 x2 + S2 x3, 2084 kg, Rp156.000.000
+
+[PASS] TC-B05 (Batas) Uang sangat besar (Rp1 miliar): stok habis, tidak ada ekor yang berlebih
+       Input    : uang = 1000000000
+       Expected : DP = K1 x4 + K2 x4 + K3 x4 + S1 x2 + S2 x3, 2084 kg, Rp156.000.000 ; Greedy = K1 x4 + K2 x4 + K3 x4 + S1 x2 + S2 x3, 2084 kg, Rp156.000.000
+       Actual   : DP = K1 x4 + K2 x4 + K3 x4 + S1 x2 + S2 x3, 2084 kg, Rp156.000.000 ; Greedy = K1 x4 + K2 x4 + K3 x4 + S1 x2 + S2 x3, 2084 kg, Rp156.000.000
+
+[PASS] TC-B06 (Batas) Uang Rp24 juta: satu S2
+       Input    : uang = 24000000
+       Expected : DP = S2, 360 kg, Rp24.000.000 ; Greedy = S2, 360 kg, Rp24.000.000
+       Actual   : DP = S2, 360 kg, Rp24.000.000 ; Greedy = S2, 360 kg, Rp24.000.000
+
+[PASS] TC-B07 (Batas) Stok membatasi: uang Rp96 juta tidak boleh memberi S2 empat ekor (stok S2 = 3)
+       Input    : uang = 96000000
+       Expected : DP = K1 + S1 + S2 x3, 1408 kg, Rp96.000.000 ; Greedy = K1 + S1 + S2 x3, 1408 kg, Rp96.000.000
+       Actual   : DP = K1 + S1 + S2 x3, 1408 kg, Rp96.000.000 ; Greedy = K1 + S1 + S2 x3, 1408 kg, Rp96.000.000
+
+[PASS] TC-I01 (Tidak valid) Teks bukan angka
+       Input    : uang = 'abc', lalu 28jt
+       Expected : ditolak dengan pesan 'tidak valid', diminta ulang, lalu memproses 28jt (tanpa traceback)
+       Actual   : DP: meminta ulang ; Greedy: meminta ulang
+
+[PASS] TC-I02 (Tidak valid) Nol
+       Input    : uang = '0', lalu 28jt
+       Expected : ditolak dengan pesan 'tidak valid', diminta ulang, lalu memproses 28jt (tanpa traceback)
+       Actual   : DP: meminta ulang ; Greedy: meminta ulang
+
+[PASS] TC-I03 (Tidak valid) Negatif
+       Input    : uang = '-5jt', lalu 28jt
+       Expected : ditolak dengan pesan 'tidak valid', diminta ulang, lalu memproses 28jt (tanpa traceback)
+       Actual   : DP: meminta ulang ; Greedy: meminta ulang
+
+[PASS] TC-I04 (Tidak valid) Kosong
+       Input    : uang = '' (langsung Enter), lalu 28jt
+       Expected : ditolak dengan pesan 'tidak valid', diminta ulang, lalu memproses 28jt (tanpa traceback)
+       Actual   : DP: meminta ulang ; Greedy: meminta ulang
+
+[PASS] TC-I05 (Tidak valid) Tak hingga
+       Input    : uang = 'infjt', lalu 28jt
+       Expected : ditolak dengan pesan 'tidak valid', diminta ulang, lalu memproses 28jt (tanpa traceback)
+       Actual   : DP: meminta ulang ; Greedy: meminta ulang
+
+[PASS] TC-I06 (Tidak valid) Desimal tanpa satuan
+       Input    : uang = '1.5', lalu 28jt
+       Expected : ditolak dengan pesan 'tidak valid', diminta ulang, lalu memproses 28jt (tanpa traceback)
+       Actual   : DP: meminta ulang ; Greedy: meminta ulang
+
+[PASS] TC-F01 (Format) Format uang '28jt'
+       Input    : uang = '28jt'
+       Expected : terbaca Rp28.000.000
+       Actual   : DP: Rp28.000.000 ; Greedy: Rp28.000.000
+
+[PASS] TC-F02 (Format) Format uang '28000000'
+       Input    : uang = '28000000'
+       Expected : terbaca Rp28.000.000
+       Actual   : DP: Rp28.000.000 ; Greedy: Rp28.000.000
+
+[PASS] TC-F03 (Format) Format uang '28.000.000'
+       Input    : uang = '28.000.000'
+       Expected : terbaca Rp28.000.000
+       Actual   : DP: Rp28.000.000 ; Greedy: Rp28.000.000
+
+[PASS] TC-F04 (Format) Format uang '28,5jt'
+       Input    : uang = '28,5jt'
+       Expected : terbaca Rp28.500.000
+       Actual   : DP: Rp28.500.000 ; Greedy: Rp28.500.000
+
+[PASS] TC-F05 (Format) Format uang '28.5jt'
+       Input    : uang = '28.5jt'
+       Expected : terbaca Rp28.500.000
+       Actual   : DP: Rp28.500.000 ; Greedy: Rp28.500.000
+
+[PASS] TC-F06 (Format) Format uang 'Rp28.000.000'
+       Input    : uang = 'Rp28.000.000'
+       Expected : terbaca Rp28.000.000
+       Actual   : DP: Rp28.000.000 ; Greedy: Rp28.000.000
+
+[PASS] TC-I07 (Tidak valid) 400 digit + 'jt'
+       Input    : uang = 400 digit + 'jt', lalu 28jt
+       Expected : ditolak dengan pesan 'tidak valid', diminta ulang, lalu memproses 28jt (tanpa traceback)
+       Actual   : DP: meminta ulang ; Greedy: meminta ulang
+
+[PASS] TC-I08 (Tidak valid) Rp10 miliar + 1
+       Input    : uang = Rp10 miliar + 1, lalu 28jt
+       Expected : ditolak dengan pesan 'tidak valid', diminta ulang, lalu memproses 28jt (tanpa traceback)
+       Actual   : DP: meminta ulang ; Greedy: meminta ulang
+
+[PASS] TC-I09 (Tidak valid) pecahan rupiah
+       Input    : uang = pecahan rupiah, lalu 28jt
+       Expected : ditolak dengan pesan 'tidak valid', diminta ulang, lalu memproses 28jt (tanpa traceback)
+       Actual   : DP: meminta ulang ; Greedy: meminta ulang
+
+[PASS] TC-F07 (Format) Format uang '10000000000'
+       Input    : uang = '10000000000'
+       Expected : terbaca Rp10.000.000.000
+       Actual   : DP: Rp10.000.000.000 ; Greedy: Rp10.000.000.000
+
+[PASS] TC-E03 (Edge case) Tambahan minimum (anggaran tidak sejajar grid / di bawah harga termurah)
+       Input    : uang = 27800000
+       Expected : DP = (200000, 398) ; Greedy = (2700000, 423)
+       Actual   : DP = (200000, 398) ; Greedy = (2700000, 423)
+
+[PASS] TC-E04 (Edge case) Tambahan minimum (anggaran tidak sejajar grid / di bawah harga termurah)
+       Input    : uang = 2999999
+       Expected : DP = (1, 28) ; Greedy = (1, 28)
+       Actual   : DP = (1, 28) ; Greedy = (1, 28)
+
+[PASS] TC-E01 (Edge case) Harga bukan kelipatan Rp500.000: tambahan minimal harus tepat
+       Input    : katalog X1 Rp5.000.000 (50 kg), X2 Rp5.450.000 (70 kg), stok 1 ekor; uang = 5000000
+       Expected : DP dan Greedy: tambah Rp450.000 menjadi X2, 70 kg
+       Actual   : DP: tambah Rp450.000 ; Greedy: tambah Rp450.000
+
+[PASS] TC-E02 (Edge case) Stok kecil membatasi: uang jauh lebih besar dari total stok
+       Input    : katalog X1 Rp5.000.000 (50 kg, stok 1), X2 Rp4.000.000 (45 kg, stok 2); uang = 20000000
+       Expected : DP dan Greedy: X1 + X2 x2, 140 kg, Rp13.000.000
+       Actual   : DP = X1 + X2 x2, 140 kg, Rp13.000.000 ; Greedy = X1 + X2 x2, 140 kg, Rp13.000.000
+
+[PASS] TC-V01 (Verifikasi) Bobot DP sama dengan brute force pada 200 skenario acak (seed 2026)
+       Input    : 200 skenario, 3-6 jenis hewan, stok 1-4
+       Expected : 0 ketidakcocokan
+       Actual   : 0 ketidakcocokan
+
+[PASS] TC-V02 (Verifikasi) Greedy tidak melebihi optimal; semua hasil tidak melebihi uang dan stok
+       Input    : 200 skenario acak
+       Expected : 0 pelanggaran
+       Actual   : 0 pelanggaran
+
+[PASS] TC-V03 (Verifikasi) Setiap saran nanggung DP sama dengan bobot optimal untuk total tersebut
+       Input    : 200 skenario acak
+       Expected : 0 ketidakcocokan
+       Actual   : 0 ketidakcocokan
+
+Info (bukan uji): Greedy kurang optimal pada 79 dari 200 skenario (39.5%).
+
+==========================================================================
+ RINGKASAN: 39 dari 39 test case LULUS, 0 GAGAL
+==========================================================================

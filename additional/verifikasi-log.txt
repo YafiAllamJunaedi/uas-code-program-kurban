@@ -1,0 +1,56 @@
+==========================================================================
+ VERIFIKASI PAKET - 300 skenario (seed 2026, generator benchmark.py bagian [A])
+==========================================================================
+ DP: paket layak (biaya <= anggaran, stok terpenuhi, biaya dan bobot dihitung ulang) dan bobot = Brute Force : 300 dari 300
+ DP: biaya = biaya terkecil di antara paket berbobot maksimum (tie-breaking)                        : 300 dari 300
+ Skenario dengan lebih dari satu paket berbobot maksimum                                            : 21 dari 300
+ Greedy: paket layak                                                                                  : 300 dari 300
+ Backtracking = Brute Force (bobot)                                                                  : 300 dari 300
+ Divide and Conquer = Brute Force (bobot)                                                            : 300 dari 300
+ ILP: status solver {0: 300} (0 = optimal), simpangan maksimum dari bilangan bulat 2.13e-14
+ ILP: layak setelah pembulatan 300 dari 300; bobot = Brute Force 300 dari 300; dengan mip_rel_gap=0: 300 dari 300
+ Greedy optimal: 184 dari 300 (61.33%), kurang optimal: 116 (38.67%)
+ Selisih Greedy: rata-rata 1.50%, rata-rata pada yang kurang optimal 3.87%, median 0.00%, SD 3.38%, P75 1.22%, P90 4.89%, P95 9.32%, maks 21.31%
+
+ KASUS SELISIH TERBESAR
+ skenario ke-264, anggaran Rp7.500.000, selisih 21.31%
+   K0  kambing harga    Rp4.600.000  bobot   48 kg  stok 2  (10.43 kg/juta)
+   K1  kambing harga    Rp3.600.000  bobot   30 kg  stok 3  (8.33 kg/juta)
+   K2  kambing harga    Rp3.700.000  bobot   31 kg  stok 1  (8.38 kg/juta)
+   Optimum (DP)  : K1 x1, K2 x1  biaya Rp7.300.000  bobot 61 kg
+   Greedy        : K0 x1  biaya Rp4.600.000  bobot 48 kg
+
+==========================================================================
+ SARAN TAMBAHAN ANGGARAN (keluaran program asli dibandingkan dengan enumerasi 1.500 kombinasi)
+==========================================================================
+ Rp28 juta - DP: COCOK
+     tambah    Rp2.000.000 -> total     Rp30.000.000  S2 + K1 x2                   biaya aktual Rp30.000.000, 416 kg
+     tambah    Rp2.500.000 -> total     Rp30.500.000  S2 + K1 + K2                 biaya aktual Rp30.500.000, 423 kg
+     tambah    Rp3.000.000 -> total     Rp31.000.000  S2 + K2 x2                   biaya aktual Rp31.000.000, 430 kg
+ Rp28 juta - Greedy: COCOK
+     tambah    Rp2.500.000 -> total     Rp30.500.000  S2 + K1 + K2                 biaya aktual Rp30.500.000, 423 kg
+     tambah    Rp3.000.000 -> total     Rp31.000.000  S2 + K2 x2                   biaya aktual Rp31.000.000, 430 kg
+ Rp50 juta - DP: COCOK
+     tambah    Rp1.000.000 -> total     Rp51.000.000  S2 x2 + K1                   biaya aktual Rp51.000.000, 748 kg
+     tambah    Rp1.500.000 -> total     Rp51.500.000  S2 x2 + K2                   biaya aktual Rp51.500.000, 755 kg
+     tambah    Rp2.000.000 -> total     Rp52.000.000  S2 x2 + K3                   biaya aktual Rp52.000.000, 758 kg
+ Rp50 juta - Greedy: COCOK
+     tambah    Rp1.000.000 -> total     Rp51.000.000  S2 x2 + K1                   biaya aktual Rp51.000.000, 748 kg
+     tambah    Rp1.500.000 -> total     Rp51.500.000  S2 x2 + K2                   biaya aktual Rp51.500.000, 755 kg
+     tambah    Rp4.500.000 -> total     Rp54.500.000  S2 x2 + K1 + K2              biaya aktual Rp54.500.000, 783 kg
+ Rp100 juta - DP: COCOK
+     tambah      Rp500.000 -> total    Rp100.500.000  S1 + S2 x3 + K2 + K3         biaya aktual Rp100.500.000, 1453 kg
+     tambah    Rp1.000.000 -> total    Rp101.000.000  S1 + S2 x3 + K3 x2           biaya aktual Rp101.000.000, 1456 kg
+     tambah    Rp2.000.000 -> total    Rp102.000.000  S1 + S2 x3 + K1 x3           biaya aktual Rp102.000.000, 1464 kg
+ Rp100 juta - Greedy: COCOK
+     tambah    Rp3.000.000 -> total    Rp103.000.000  S1 + S2 x3 + K1 + K2 x2      biaya aktual Rp103.000.000, 1478 kg
+     tambah    Rp3.500.000 -> total    Rp103.500.000  S1 + S2 x3 + K2 x3           biaya aktual Rp103.500.000, 1485 kg
+ Rp125 juta - DP: COCOK
+     tambah      Rp500.000 -> total    Rp125.500.000  S1 x2 + S2 x3 + K2 + K3 x2   biaya aktual Rp125.500.000, 1791 kg
+     tambah    Rp1.000.000 -> total    Rp126.000.000  S1 x2 + S2 x3 + K3 x3        biaya aktual Rp126.000.000, 1794 kg
+     tambah    Rp1.500.000 -> total    Rp126.500.000  S1 x2 + S2 x3 + K1 x3 + K2   biaya aktual Rp126.500.000, 1799 kg
+ Rp125 juta - Greedy: COCOK
+     tambah    Rp2.500.000 -> total    Rp127.500.000  S1 x2 + S2 x3 + K1 + K2 x3   biaya aktual Rp127.500.000, 1813 kg
+     tambah    Rp3.000.000 -> total    Rp128.000.000  S1 x2 + S2 x3 + K2 x4        biaya aktual Rp128.000.000, 1820 kg
+
+ Semua saran cocok dengan enumerasi: YA
